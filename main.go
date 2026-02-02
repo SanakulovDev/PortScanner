@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"math/rand"
 	"net/http"
 	"sync"
 	"sync/atomic"
@@ -30,7 +29,7 @@ func attacker(baseUrl string, wg *sync.WaitGroup, stopChan <-chan bool) {
 		default:
 			// Har safar YANGI URL generatsiya qilamiz
 			// Bu Nginx keshini aylanib o'tadi va to'g'ri PHP ga boradi
-			target := fmt.Sprintf("%s?random_id=%d", baseUrl, rand.Int())
+			target := fmt.Sprintf("%s?random_id=%d", baseUrl, time.Now().UnixNano())
 
 			resp, err := client.Get(target)
 			if err != nil {
